@@ -1,4 +1,6 @@
 function [frechetDist, couplingSequence, frechetMatrix, distanceMatrix] = frechetDistance(curve1, curve2, distanceMatrixFunction, endpointFlexibilityFlag)
+% Credit: https://www.mathworks.com/matlabcentral/fileexchange/129989-frechet-distance-discrete/files/frechetDistance.m
+%
 % Calculates the discrete Frechet distance between curve1 and curve2.  
 % 
 % Simple usage:
