@@ -342,12 +342,14 @@ else
     result = readmatrix(file_result) + [L, 0];
 end
 
-file_fig = strcat(rel_root, '\results', rel_path, 'figures\', rel_name, '_', result_type, '.png');
+% file_fig = strcat(rel_root, '\results', rel_path, 'figures\', rel_name, '_', result_type, '.png');
 
 %%
-out_folder = uigetdir();
-out_base = 'break-point-demo.png';
-file_fig = fullfile(out_folder, out_base);
+% out_folder = uigetdir();
+out_folder = 'C:\Users\osvre\OneDrive - The Pennsylvania State University\Thesis\Figures\Ch3-Results\Model-Target';
+% out_base = 'break-point-demo.png';
+% file_fig = fullfile(out_folder, out_base);
+file_fig = fullfile(out_folder, strcat(rel_name, '.png'));
 
 
 %% create figure
@@ -357,27 +359,28 @@ grid on;
 box on;
 
 % setup border and aspect ratio
-% spacer = L + .1;
-% ylim([-spacer, spacer]);
-% xlim([-.5*spacer, 1.5*spacer]);
-% pbaspect([1 1 1]);
-
-% setup border and aspect ratio
 spacer = L + .1;
-pbaspect([1 1 1]);
-ylim([-.4, 0.8]);
-xlim([-.1, 1.1]);
+%ylim([-L, L]);
+xlim([-.2*spacer, 1.6*spacer]);
+daspect([1 1 1]);
+%pbaspect([1 1 1]);
+
+% % setup border and aspect ratio
+% spacer = L + .1;
+% pbaspect([1 1 1]);
+% ylim([-.4, 0.8]);
+% xlim([-.1, 1.1]);
 
 % plot path
 plot(path_forw(:, 1), path_forw(:, 2), 'blue', 'LineStyle', '--', 'LineWidth', 1.5, 'DisplayName', 'Predicted Free-end Path');
-% plot(path_back(:, 1), path_back(:, 2), 'blue', 'LineStyle', '--', 'LineWidth', 1.5);
+plot(path_back(:, 1), path_back(:, 2), 'blue', 'LineStyle', '--', 'LineWidth', 1.5, 'HandleVisibility','off');
 
 % plot blade
 scatter(blade_forw(:, 1), blade_forw(:, 2), 2, 'filled', 'MarkerFaceColor','#0EA10E', 'DisplayName', 'Predicted Blade Deformation');
-% scatter(blade_back(:, 1), blade_back(:, 2), 2, 'filled', 'MarkerFaceColor','#0EA10E');
+scatter(blade_back(:, 1), blade_back(:, 2), 2, 'filled', 'MarkerFaceColor','#0EA10E', 'HandleVisibility','off');
 
-% data
-% scatter(test_data(1, :), test_data(2, :), 'x');
+% target curves
+scatter(test_data(1, :), test_data(2, :), 5, 'filled', 'DisplayName', 'Target Curve', 'MarkerFaceColor', '#FFA805');
 
 % break-points
 try
@@ -387,7 +390,7 @@ catch err
 end
 
 try
-    scatter(brkpt_back(:, 3), brkpt_back(:, 4), 30, 'filled', 'red');
+    scatter(brkpt_back(:, 3), brkpt_back(:, 4), 30, 'filled', 'red', 'HandleVisibility','off');
 catch err
     fprintf("\nNo backward break-points\n");
 end
@@ -398,10 +401,10 @@ lgd.Interpreter = 'latex';
 
 % results
 % if (isPalmar)
-%     scatter(resultA(:,1),resultA(:,2));
-%     scatter(resultB(:,1),resultB(:,2), '+');
+%     scatter(resultA(:,1), resultA(:,2), 'MarkerEdgeColor', '#A305FF', 'DisplayName', 'Palmar Side A Results');
+%     scatter(resultB(:,1), resultB(:,2), '+', 'MarkerEdgeColor', '#A305FF', 'DisplayName', 'Palmar Side B Results');
 % else
-%     scatter(result(:,1),result(:,2));
+%     scatter(result(:,1), result(:,2), 'MarkerEdgeColor', '#A305FF', 'DisplayName', 'Dorsal Results');
 % end
 
 
